@@ -1,0 +1,276 @@
+@import "tailwindcss";
+
+/* ─────────────── Cardlino Digital Solutions — design tokens ───────────────
+   Navy, green and silver are sampled from the client's shield logo.        */
+@theme {
+  --color-navy: #0a2a5a;
+  --color-navy-deep: #061a3a;
+  --color-blue: #15498c;
+  --color-green: #3cc24e;
+  --color-green-deep: #1f9a45;
+  --color-green-ink: #177a37; /* green text on white — AA */
+  --color-silver: #c6cad0;
+  --color-ink: #0b1a33;
+  --color-muted: #5a6478;
+  --color-mist: #f3f6f9;
+  --color-line: #e2e7ee;
+
+  --font-sans: var(--font-manrope), "Manrope", system-ui, sans-serif;
+  --font-display: var(--font-sora), "Sora", system-ui, sans-serif;
+
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  overflow-x: clip;
+}
+
+body {
+  background: #fff;
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+}
+
+::selection {
+  background: var(--color-green);
+  color: #fff;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-blue);
+  outline-offset: 3px;
+}
+
+section[id] {
+  scroll-margin-top: 84px;
+}
+
+@layer components {
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+  .eyebrow::before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    border-radius: 2px;
+    background: var(--color-green);
+  }
+
+  .h-display {
+    font-family: var(--font-display);
+    font-weight: 600;
+    letter-spacing: -0.035em;
+    line-height: 1.02;
+    text-wrap: balance;
+  }
+  .h-section {
+    font-family: var(--font-display);
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    line-height: 1.08;
+    text-wrap: balance;
+  }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    min-height: 52px;
+    padding: 0 1.6rem;
+    border-radius: 999px;
+    font-size: 0.92rem;
+    font-weight: 700;
+    white-space: nowrap;
+    transition:
+      background-color 0.35s var(--ease-out-soft),
+      color 0.35s var(--ease-out-soft),
+      border-color 0.35s var(--ease-out-soft),
+      transform 0.35s var(--ease-out-soft),
+      box-shadow 0.35s var(--ease-out-soft);
+  }
+  .btn:hover {
+    transform: translateY(-2px);
+  }
+  .btn svg {
+    transition: transform 0.35s var(--ease-out-soft);
+  }
+  .btn:hover svg:last-child {
+    transform: translateX(3px);
+  }
+  .btn-green {
+    background: var(--color-green);
+    color: var(--color-navy-deep);
+    box-shadow: 0 10px 30px -12px rgb(60 194 78 / 0.55);
+  }
+  .btn-green:hover {
+    background: var(--color-green-deep);
+  }
+  .btn-navy {
+    background: var(--color-navy);
+    color: #fff;
+    box-shadow: 0 12px 30px -14px rgb(10 42 90 / 0.6);
+  }
+  .btn-navy:hover {
+    background: var(--color-navy-deep);
+  }
+  .btn-ghost {
+    border: 1px solid var(--color-line);
+    color: var(--color-navy);
+    background: #fff;
+  }
+  .btn-ghost:hover {
+    border-color: var(--color-navy);
+  }
+  .btn-ghost-light {
+    border: 1px solid rgb(255 255 255 / 0.3);
+    color: #fff;
+  }
+  .btn-ghost-light:hover {
+    border-color: #fff;
+    background: rgb(255 255 255 / 0.08);
+  }
+
+  .field {
+    width: 100%;
+    min-height: 52px;
+    border-radius: 14px;
+    border: 1px solid var(--color-line);
+    background: #fff;
+    padding: 0.85rem 1rem;
+    font-size: 1rem;
+    color: var(--color-ink);
+    transition:
+      border-color 0.3s var(--ease-out-soft),
+      box-shadow 0.3s var(--ease-out-soft);
+  }
+  .field::placeholder {
+    color: #9aa1b2;
+  }
+  .field:focus {
+    outline: none;
+    border-color: var(--color-blue);
+    box-shadow: 0 0 0 4px rgb(21 73 140 / 0.12);
+  }
+  select.field {
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%230a2a5a' stroke-width='1.6'%3E%3Cpath d='m1 1.5 5 5 5-5'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 1rem center;
+    padding-right: 2.5rem;
+  }
+}
+
+/* ───────── Motion ───────── */
+.reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition:
+    opacity 0.9s var(--ease-out-soft),
+    transform 0.9s var(--ease-out-soft);
+  transition-delay: var(--d, 0ms);
+}
+.reveal.is-in {
+  opacity: 1;
+  transform: none;
+}
+
+.fade-up {
+  opacity: 0;
+  transform: translateY(18px);
+  animation: fadeUp 1s var(--ease-out-soft) forwards;
+  animation-delay: var(--d, 0ms);
+}
+@keyframes fadeUp {
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.img-zoom img {
+  transition: transform 1.2s var(--ease-out-soft);
+}
+.group:hover .img-zoom img {
+  transform: scale(1.05);
+}
+
+.float-slow {
+  animation: floatY 6s ease-in-out infinite;
+}
+@keyframes floatY {
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+.ticker {
+  display: flex;
+  width: max-content;
+  animation: ticker 40s linear infinite;
+}
+@keyframes ticker {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* Faint dot grid used on light panels */
+.dots {
+  background-image: radial-gradient(rgb(10 42 90 / 0.08) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+  .reveal,
+  .fade-up {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Fine grid used behind the hero */
+.grid-lines {
+  background-image:
+    linear-gradient(rgb(10 42 90 / 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(10 42 90 / 0.05) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, #000 30%, transparent 75%);
+}
+
+/* Brand gradient text — the arrow in the logo, blue rising into green */
+.text-brand {
+  background: linear-gradient(100deg, var(--color-blue) 10%, var(--color-green-deep) 85%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.pulse-dot {
+  animation: pulse 2.4s ease-out infinite;
+}
+@keyframes pulse {
+  0% { box-shadow: 0 0 0 0 rgb(60 194 78 / 0.5); }
+  70%, 100% { box-shadow: 0 0 0 10px rgb(60 194 78 / 0); }
+}
